@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'djoser',
+    'drf_yasg', 
 ]
 
 MIDDLEWARE = [
@@ -125,3 +126,50 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.TokenAuthentication',
     ),
 }
+
+AUTH_USER_MODEL = 'practice.User'
+
+SWAGGER_SETTINGS = {
+    # 'SECURITY_DEFINITIONS': {
+    #     'Bearer': {
+    #         'type': 'apiKey',
+    #         'name': 'Authorization',
+    #         'in': 'header',
+    #         'description': 'Enter "Bearer <your_token>"',
+    #     },
+    # },
+    'SECURITY_DEFINITIONS': {
+        'Token': {
+            'type': 'apiKey',
+            'name': 'Authorization',
+            'in': 'header',
+            'description': 'Enter "Token <your_token>"',
+        },
+    },
+}
+
+DJOSER = {
+    "SEND_ACTIVATION_EMAIL": False,
+    "SEND_CONFIRMATION_EMAIL": False,
+    "SERIALIZERS": {
+        "user_create": "practice.serializer.UserRegistrationSerializer",
+        "user": "practice.serializer.UserSerializer",
+        "current_user": "practice.serializer.UserSerializer",
+    }
+}
+
+
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = 'smtp.gmail.com' # Replace with your SMTP server
+# EMAIL_PORT = 587 # Use 465 for SSL
+# EMAIL_USE_TLS = True # Use False if using SSL
+# EMAIL_HOST_USER = 'uprd dspe johl ggop' # Your email address
+# EMAIL_HOST_PASSWORD = 'Test@123' # Your email password
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 't02576148@gmail.com'
+EMAIL_HOST_PASSWORD = 'uprddspejohlggop'
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
